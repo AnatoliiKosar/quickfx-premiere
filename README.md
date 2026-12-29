@@ -2,6 +2,39 @@
 
 A fast, cross-platform (**macOS & Windows**) native UXP plugin for **Adobe Premiere Pro 25.6+ / 2026** that brings a Spotlight-style Command Palette, direct timeline keyboard shortcuts, multi-step Action Chains, automatic `.prfpset` preset discovery, and 40+ editing commands directly into Premiere Pro.
 
+## Download
+
+<p>
+  <a href="https://github.com/AnatoliiKosar/quickfx-premiere/releases/latest/download/QuickFX-Installer-macOS.dmg">
+    <img src="https://img.shields.io/badge/Download_for_macOS-.DMG_(M1--M4_%26_Intel)-6366F1?style=for-the-badge&logo=apple&logoColor=white" alt="Download for macOS" height="38" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/AnatoliiKosar/quickfx-premiere/releases/latest/download/QuickFX-Installer-Windows.exe">
+    <img src="https://img.shields.io/badge/Download_for_Windows-.EXE_(64--bit)-2563EB?style=for-the-badge&logo=windows11&logoColor=white" alt="Download for Windows" height="38" />
+  </a>
+</p>
+
+All versions & release notes: [GitHub Releases](https://github.com/AnatoliiKosar/quickfx-premiere/releases/latest)
+
+---
+
+## Installation
+
+### macOS (Apple Silicon M1–M4 & Intel)
+1. Download [**QuickFX-Installer-macOS.dmg**](https://github.com/AnatoliiKosar/quickfx-premiere/releases/latest/download/QuickFX-Installer-macOS.dmg) to your `Downloads` folder.
+2. Open **Terminal** and run:
+   ```bash
+   xattr -cr ~/Downloads/QuickFX-Installer-macOS.dmg && open ~/Downloads/QuickFX-Installer-macOS.dmg && sleep 2 && open "/Volumes/QuickFX 2.2.0/QuickFX Installer.app"
+   ```
+3. Click **Install QuickFX**, then fully restart Premiere Pro (`⌘Q`) and open **Window → UXP Plugins → QuickFX**.
+
+### Windows (Windows 10 / 11, 64-bit)
+1. Download and double-click [**QuickFX-Installer-Windows.exe**](https://github.com/AnatoliiKosar/quickfx-premiere/releases/latest/download/QuickFX-Installer-Windows.exe) *(if SmartScreen appears, click **More info → Run anyway**)*.
+2. Click **Install QuickFX** (no administrator privileges required).
+3. Restart Premiere Pro and open **Window → UXP Plugins → QuickFX**.
+
+---
+
 ## Features
 
 - **Spotlight Command Palette** — Fuzzy-search and apply any Video Effect, Audio Effect, Video Transition, Saved Preset, Built-in Command, or Action Chain (`gb` → *Gaussian Blur*, `fill` → *Fill Frame*, `dup` → *Duplicate Sequence*).
@@ -12,25 +45,6 @@ A fast, cross-platform (**macOS & Windows**) native UXP plugin for **Adobe Premi
 - **Shortcut Profiles (Workspaces)** — Maintain separate shortcut layouts (e.g. *Default*, *Color Grading*, *Reels*) and switch instantly.
 - **Stream Deck / Raycast / Shortcuts HTTP API** — Trigger any shortcut, chain, or command externally via `http://127.0.0.1:49271/trigger/<id>` or list all active triggers at `GET http://127.0.0.1:49271/hotkeys`.
 - **Native Premiere Pro Keystrokes (Merlin)** — Send native Premiere shortcuts inside chains or from the palette (macOS `CGEvent` / Windows `SendInput`).
-
----
-
-## Installation (For Editors)
-
-Download the installer for your OS from **GitHub Releases**:
-
-### macOS (Apple Silicon M1–M4 & Intel)
-1. Download **`QuickFX-Installer-macOS.dmg`** to your `Downloads` folder.
-2. Open **Terminal** and run:
-   ```bash
-   xattr -cr ~/Downloads/QuickFX-Installer-macOS.dmg && open ~/Downloads/QuickFX-Installer-macOS.dmg && sleep 2 && open "/Volumes/QuickFX 2.2.0/QuickFX Installer.app"
-   ```
-3. Click **Install QuickFX**, then fully restart Premiere Pro (`⌘Q`) and open **Window → UXP Plugins → QuickFX**.
-
-### Windows (Windows 10 / 11, 64-bit)
-1. Download and double-click **`QuickFX-Installer-Windows.exe`** *(if SmartScreen appears, click **More info → Run anyway**)*.
-2. Click **Install QuickFX** (no administrator privileges required).
-3. Restart Premiere Pro and open **Window → UXP Plugins → QuickFX**.
 
 ---
 
