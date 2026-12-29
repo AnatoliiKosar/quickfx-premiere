@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>QuickFX-Installer-Windows</AssemblyName>
+    <ApplicationIcon>../assets/QuickFX.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <PublishSingleFile>true</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <PublishTrimmed>true</PublishTrimmed>
+    <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Version>2.2.0</Version>
+    <Product>QuickFX for Adobe Premiere Pro</Product>
+    <FileDescription>QuickFX Installer for Adobe Premiere Pro</FileDescription>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="../../dist/QuickFX.ccx" LogicalName="QuickFX.ccx" />
+    <EmbeddedResource Include="../../helper/QuickFXHelper.cs" LogicalName="QuickFXHelper.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,16 @@
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependencies
+node_modules/
+
+# Build & release artifacts (upload .dmg / .exe / .ccx to GitHub Releases instead)
+dist/
+*.log
+*.pdb
+
+# Windows .NET build outputs
+installers/windows/bin/
+installers/windows/obj/

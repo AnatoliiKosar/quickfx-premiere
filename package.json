@@ -1,0 +1,20 @@
+{
+  "name": "quickfx-premiere",
+  "version": "2.2.0",
+  "description": "Command Palette, Action Chains, Preset Capturer & Direct Shortcut Launcher for Adobe Premiere Pro (UXP)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "package": "node scripts/package-ccx.mjs",
+    "package:win": "node scripts/package-windows.mjs",
+    "installer:mac": "node scripts/build-macos-installer.mjs",
+    "installer:win": "node scripts/build-windows-installer.mjs",
+    "installers": "npm run package && npm run installer:mac && npm run installer:win",
+    "sync-slots": "node scripts/sync-custom-commands.mjs",
+    "install-plugin": "node scripts/install-ccx.mjs",
+    "helper:build": "node scripts/build-helper.mjs",
+    "helper:start": "node scripts/helper-service.mjs start",
+    "helper:autostart": "node scripts/helper-service.mjs autostart",
+    "helper:stop": "node scripts/helper-service.mjs stop",
+    "helper:status": "node scripts/helper-service.mjs status"
+  }
+}

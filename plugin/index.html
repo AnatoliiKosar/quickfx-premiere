@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>QuickFX — Premiere Pro Command Palette &amp; Shortcuts</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean 1-Row Header -->
+    <div class="app-header">
+      <div class="brand">
+        <img class="brand-logo" src="./icons/logo-prism.png" alt="QuickFX" />
+        <span class="brand-title">QuickFX</span>
+        <div id="helper-status-pill" class="helper-pill offline" role="button" tabindex="0" title="Hotkey Helper &amp; Merlin status" aria-label="Hotkey helper status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="helper-status-label">Off</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="btn-open-palette" class="qfx-btn btn-primary btn-sm" role="button" tabindex="0" title="Open Command Palette (search &amp; run anything)">
+          <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="#FFFFFF" stroke-width="2.1" cx="11" cy="11" r="7"/><line fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search
+        </div>
+        <div id="btn-open-settings" class="qfx-btn btn-secondary btn-sm btn-icon-only" role="button" tabindex="0" title="Settings, Profiles, Presets Sync &amp; Stream Deck API" aria-label="Open Settings">
+          <svg class="qfx-icon" width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="#CBD5E1" stroke-width="1.9" cx="12" cy="12" r="3"/><path fill="none" stroke="#CBD5E1" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Focused 3-Tab Navigation -->
+    <div class="tabs-wrap">
+      <div class="tabs" role="tablist" aria-label="QuickFX Sections">
+        <div class="tab-btn active" role="tab" tabindex="0" aria-selected="true" data-tab="slots">
+          Shortcuts
+          <span id="tab-count-shortcuts" class="tab-count">0</span>
+        </div>
+        <div class="tab-btn" role="tab" tabindex="0" aria-selected="false" data-tab="library">
+          Library
+        </div>
+        <div class="tab-btn" role="tab" tabindex="0" aria-selected="false" data-tab="chains">
+          Chains
+          <span id="tab-count-chains" class="tab-count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Main Workspace -->
+    <div class="tab-content">
+      <!-- TAB 1: SHORTCUTS (Hero = Your Active Bindings) -->
+      <div id="tab-slots" class="tab-pane active" role="tabpanel">
+        <div class="toolbar-row" style="margin-bottom: 10px;">
+          <div style="display:flex; align-items:center; min-width:0; flex:1; margin-right:8px;">
+            <span class="toolbar-heading">My Shortcuts</span>
+            <select id="profile-select" class="profile-inline-select" aria-label="Active shortcut profile" style="display:none;"></select>
+          </div>
+          <div id="btn-add-direct-shortcut" class="qfx-btn btn-primary btn-sm" role="button" tabindex="0">
+            <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><line fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" x1="12" y1="5" x2="12" y2="19"/><line fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" x1="5" y1="12" x2="19" y2="12"/></svg>
+            Add
+          </div>
+        </div>
+
+        <div id="direct-shortcuts-list"></div>
+
+        <!-- Progressive Disclosure: Quick System Keys -->
+        <div class="disclosure-card">
+          <div id="toggle-sys-keys" class="disclosure-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="disclosure-left">
+              <span id="chev-sys-keys" class="disclosure-chev" aria-hidden="true"></span>
+              <span class="disclosure-title">Palette &amp; Capture Keys</span>
+            </div>
+            <span id="summary-sys-keys" class="disclosure-meta">Not set</span>
+          </div>
+          <div id="body-sys-keys" class="disclosure-body" style="display:none;">
+            <div class="sys-row">
+              <span class="sys-label">Open Command Palette</span>
+              <div id="btn-sys-palette-key" class="keycap-btn unset" role="button" tabindex="0" style="margin-right:0;" aria-label="Set shortcut key for Command Palette">Set Key...</div>
+            </div>
+            <div class="sys-row">
+              <span class="sys-label">Capture Clip Preset</span>
+              <div id="btn-sys-capture-key" class="keycap-btn unset" role="button" tabindex="0" style="margin-right:0;" aria-label="Set shortcut key for Capture Preset">Set Key...</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progressive Disclosure: Native Premiere Slots (01-24) -->
+        <div class="disclosure-card">
+          <div id="toggle-premiere-slots" class="disclosure-header" role="button" tabindex="0" aria-expanded="false">
+            <div class="disclosure-left">
+              <span id="chev-premiere-slots" class="disclosure-chev" aria-hidden="true"></span>
+              <span class="disclosure-title">Premiere Slots (01–24)</span>
+            </div>
+            <span id="slots-summary" class="disclosure-meta tabular-nums">0 bound</span>
+          </div>
+          <div id="body-premiere-slots" class="disclosure-body" style="display:none;">
+            <div class="pill-group" role="group" aria-label="Filter shortcut slots" style="margin-bottom:8px;">
+              <div class="pill-btn active" role="button" tabindex="0" data-slot-filter="all">All</div>
+              <div class="pill-btn" role="button" tabindex="0" data-slot-filter="bound">Assigned</div>
+              <div class="pill-btn" role="button" tabindex="0" data-slot-filter="empty">Empty</div>
+            </div>
+            <div id="slots-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: UNIFIED LIBRARY (Commands, Presets, Video FX, Audio FX, Transitions) -->
+      <div id="tab-library" class="tab-pane" role="tabpanel">
+        <div class="search-box">
+          <span class="search-box-icon" aria-hidden="true">
+            <svg class="qfx-icon" width="13" height="13" viewBox="0 0 24 24"><circle fill="none" stroke="#94A3B8" stroke-width="2" cx="11" cy="11" r="7"/><line fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </span>
+          <input
+            id="browse-search"
+            type="text"
+            aria-label="Search library"
+            placeholder="Search effects, presets, commands..."
+          />
+        </div>
+
+        <div class="pill-group" id="browse-filters" role="group" aria-label="Filter by category">
+          <div class="pill-btn active" role="button" tabindex="0" data-kind="all">All</div>
+          <div class="pill-btn" role="button" tabindex="0" data-kind="command">Commands</div>
+          <div class="pill-btn" role="button" tabindex="0" data-kind="preset">Presets</div>
+          <div class="pill-btn" role="button" tabindex="0" data-kind="video-effect">Video</div>
+          <div class="pill-btn" role="button" tabindex="0" data-kind="audio-effect">Audio</div>
+          <div class="pill-btn" role="button" tabindex="0" data-kind="video-transition">Transitions</div>
+        </div>
+
+        <!-- Contextual Preset Actions (revealed ONLY when Presets filter is active) -->
+        <div id="library-preset-tools" class="context-bar" style="display:none;">
+          <div class="pill-group" id="presets-origin-filters" role="group" aria-label="Preset source" style="margin-bottom:0;">
+            <div class="pill-btn pill-xs active" role="button" tabindex="0" data-preset-origin="user">Mine</div>
+            <div class="pill-btn pill-xs" role="button" tabindex="0" data-preset-origin="factory">Factory</div>
+            <div class="pill-btn pill-xs" role="button" tabindex="0" data-preset-origin="all">All</div>
+          </div>
+          <div style="display:flex; align-items:center;">
+            <div id="btn-capture-preset" class="qfx-btn btn-secondary btn-sm" role="button" tabindex="0" style="margin-right:4px;" title="Capture effects from selected clip">Capture</div>
+            <div id="btn-sync-prfpset" class="qfx-btn btn-ghost btn-sm btn-icon-only" role="button" tabindex="0" title="Sync Premiere Pro presets" aria-label="Sync Premiere Pro presets">
+              <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><polyline fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="23 4 23 10 17 10"/><path fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </div>
+            <div id="btn-import-prfpset" class="qfx-btn btn-ghost btn-sm btn-icon-only" role="button" tabindex="0" title="Import .prfpset file" aria-label="Import prfpset file">
+              <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="17 8 12 3 7 8"/><line fill="none" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round" x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+          </div>
+        </div>
+
+        <div id="browse-count" class="list-meta-line tabular-nums"></div>
+        <div id="browse-list"></div>
+      </div>
+
+      <!-- TAB 3: ACTION CHAINS (Multi-step Macros) -->
+      <div id="tab-chains" class="tab-pane" role="tabpanel">
+        <div class="toolbar-row" style="margin-bottom: 10px;">
+          <span class="toolbar-heading">Action Chains</span>
+          <div id="btn-new-chain" class="qfx-btn btn-primary btn-sm" role="button" tabindex="0">
+            <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><line fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" x1="12" y1="5" x2="12" y2="19"/><line fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" x1="5" y1="12" x2="19" y2="12"/></svg>
+            New Chain
+          </div>
+        </div>
+
+        <div id="chains-list"></div>
+      </div>
+    </div>
+
+    <!-- Quiet Bottom Status Strip (IDE / Premiere style) -->
+    <div id="status-bar" class="status-bar" role="status" aria-live="polite" aria-atomic="true">
+      <span id="status-bar-icon" class="status-bar-icon" aria-hidden="true">
+        <svg class="qfx-icon" width="12" height="12" viewBox="0 0 24 24"><circle fill="none" stroke="#818CF8" stroke-width="2" cx="12" cy="12" r="10"/><line fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" x1="12" y1="16" x2="12" y2="12"/><line fill="none" stroke="#818CF8" stroke-width="2" stroke-linecap="round" x1="12" y1="8" x2="12.01" y2="8"/></svg>
+      </span>
+      <span id="status-bar-text" class="status-bar-text">Ready</span>
+    </div>
+  </div>
+
+  <script src="./main.js"></script>
+</body>
+</html>
